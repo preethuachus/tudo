@@ -2,32 +2,123 @@
 <html>
 <head>
     <title>Todo List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        form input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .actions a {
+            text-decoration: none;
+            margin-left: 10px;
+            font-size: 18px;
+        }
+
+        .tick {
+            color: green;
+        }
+
+        .delete {
+            color: red;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Todo List</h1>
+
+<div class="container">
+    <h1>📝 Todo List</h1>
 
     <form method="POST">
         {% csrf_token %}
-        {{ form }}
-        <button type="submit">Add Task</button>
+        {{ form.title }}
+        <button type="submit">Add</button>
     </form>
 
     <ul>
         {% for task in tasks %}
             <li>
-                {% if task.completed %}
-                    <strike>{{ task.title }}</strike>
-                {% else %}
+                <span class="{% if task.completed %}completed{% endif %}">
                     {{ task.title }}
-                {% endif %}
+                </span>
 
-                <a href="{% url 'toggle_task' task.pk %}">✔</a>
-                <a href="{% url 'delete_task' task.pk %}">❌</a>
+                <div class="actions">
+                    <a href="{% url 'toggle_task' task.pk %}" class="tick">✔</a>
+                    <a href="{% url 'delete_task' task.pk %}" class="delete">❌</a>
+                </div>
             </li>
         {% empty %}
-            <li>No tasks yet.</li>
+            <li class="empty">No tasks yet 😴</li>
         {% endfor %}
     </ul>
+</div>
 
 </body>
 </html>
